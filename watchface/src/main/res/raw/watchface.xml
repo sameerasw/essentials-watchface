@@ -1042,7 +1042,7 @@
         <!-- Line Complications -->
         <ComplicationSlot slotId="2"
             displayName="slot_2"
-            supportedTypes="SHORT_TEXT LONG_TEXT EMPTY"
+            supportedTypes="RANGED_VALUE SHORT_TEXT LONG_TEXT EMPTY"
             x="0"
             y="0"
             width="450"
@@ -1052,8 +1052,164 @@
                 defaultSystemProvider="DAY_AND_DATE"
                 defaultSystemProviderType="SHORT_TEXT"
                 primaryProvider="com.sameerasw.essentials/com.sameerasw.essentials.complication.GlanceComplicationService"
-                primaryProviderType="SHORT_TEXT"/>
+                primaryProviderType="RANGED_VALUE"/>
             <BoundingRoundBox cornerRadius="15" width="450" height="120" x="0" y="0" />
+            <Complication type="RANGED_VALUE">
+                <Condition>
+                    <Expressions>
+                        <Expression name="colored"><![CDATA[[COMPLICATION.RANGED_VALUE_MIN] < 0 && [COMPLICATION.TITLE] != null]]></Expression>
+                        <Expression name="combinedBatt"><![CDATA[subText([COMPLICATION.TEXT],0,1) == ﻿]]></Expression>
+                        <Expression name="textIconTitle"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null && [COMPLICATION.TITLE] != null]]></Expression>
+                        <Expression name="textTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                        <Expression name="textIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="colored">
+                        <Group name="colored_icon" width="32" height="32" x="209" y="45">
+                            <PartImage width="32" height="32" x="0" y="0" renderMode="MASK">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+                            </PartImage>
+                            <PartDraw width="32" height="32" x="0" y="0">
+                                <Arc centerX="16" centerY="180" width="364" height="364" startAngle="270" endAngle="90" direction="CLOCKWISE">
+                                    <WeightedStroke colors="[COMPLICATION.RANGED_VALUE_COLORS]" thickness="90" cap="BUTT"/>
+                                </Arc>
+                            </PartDraw>
+                        </Group>
+                        <Group name="colored_text" width="450" height="450" x="0" y="0">
+                            <PartText width="450" height="450" x="0" y="0" renderMode="MASK">
+                                <TextCircular centerX="225" centerY="225" width="410" height="410" startAngle="270" endAngle="90" direction="CLOCKWISE" align="CENTER">
+                                    <Font color="#ffffff" family="google_sans_text_medium" size="32">
+                                        <Template><![CDATA[%s]]>
+                                            <Parameter expression="[COMPLICATION.TITLE]"/>
+                                        </Template>
+                                    </Font>
+                                    <Font color="#00ffffff" family="google_sans_text_medium" size="32">
+                                        <Template><![CDATA[ %s]]>
+                                            <Parameter expression="[COMPLICATION.TEXT]"/>
+                                        </Template>
+                                    </Font>
+                                </TextCircular>
+                            </PartText>
+                            <PartDraw width="450" height="450" x="0" y="0">
+                                <Arc centerX="225" centerY="225" width="364" height="364" startAngle="270" endAngle="90" direction="CLOCKWISE">
+                                    <WeightedStroke colors="[COMPLICATION.RANGED_VALUE_COLORS]" thickness="90" cap="BUTT"/>
+                                </Arc>
+                            </PartDraw>
+                        </Group>
+                        <PartText width="450" height="450" x="0" y="0">
+                            <TextCircular centerX="225" centerY="225" width="410" height="410" startAngle="270" endAngle="90" direction="CLOCKWISE" align="CENTER">
+                                <Font color="#00ffffff" family="google_sans_text_medium" size="32">
+                                    <Template><![CDATA[%s]]>
+                                        <Parameter expression="[COMPLICATION.TITLE]"/>
+                                    </Template>
+                                </Font>
+                                <Font color="[CONFIGURATION.themeColor.0]" family="google_sans_text_medium" size="32">
+                                    <Template><![CDATA[ %s]]>
+                                        <Parameter expression="[COMPLICATION.TEXT]"/>
+                                    </Template>
+                                </Font>
+                            </TextCircular>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="combinedBatt">
+                        <Group name="icon" width="32" height="32" x="209" y="45">
+                            <PartImage width="32" height="32" x="0" y="0" renderMode="MASK">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+                            </PartImage>
+                            <PartDraw width="32" height="32" x="0" y="0">
+                                <Rectangle width="32" height="32" x="0" y="0">
+                                    <Fill color="[CONFIGURATION.themeColor.1]"/>
+                                </Rectangle>
+                            </PartDraw>
+                        </Group>
+                        <PartText width="450" height="450" x="0" y="0">
+                            <TextCircular centerX="225" centerY="225" width="410" height="410" startAngle="270" endAngle="90" direction="CLOCKWISE" align="CENTER">
+                                <Font color="[CONFIGURATION.themeColor.0]" family="google_sans_text_medium" size="32">
+                                    <Template><![CDATA[%s]]>
+                                        <Parameter expression="[BATTERY_PERCENT]" />
+                                    </Template>
+                                    <Template><![CDATA[ %s]]>
+                                        <Parameter expression="subText([COMPLICATION.TEXT],1,4)==100?100:(subText([COMPLICATION.TEXT],1,3))" />
+                                    </Template>
+                                </Font>
+                            </TextCircular>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="textIconTitle">
+                        <Group name="icon" width="32" height="32" x="209" y="45">
+                            <PartImage width="32" height="32" x="0" y="0" renderMode="MASK">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+                            </PartImage>
+                            <PartDraw width="32" height="32" x="0" y="0">
+                                <Rectangle width="32" height="32" x="0" y="0">
+                                    <Fill color="[CONFIGURATION.themeColor.1]"/>
+                                </Rectangle>
+                            </PartDraw>
+                        </Group>
+                        <PartText width="450" height="450" x="0" y="0">
+                            <TextCircular centerX="225" centerY="225" width="410" height="410" startAngle="270" endAngle="90" direction="CLOCKWISE" align="CENTER">
+                                <Font color="[CONFIGURATION.themeColor.1]" family="google_sans_text_medium" size="32">
+                                    <Template><![CDATA[%s]]>
+                                        <Parameter expression="[COMPLICATION.TITLE]"/>
+                                    </Template>
+                                </Font>
+                                <Font color="[CONFIGURATION.themeColor.0]" family="google_sans_text_medium" size="32">
+                                    <Template><![CDATA[ %s]]>
+                                        <Parameter expression="[COMPLICATION.TEXT]"/>
+                                    </Template>
+                                </Font>
+                            </TextCircular>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="textIcon">
+                        <Group name="icon" width="32" height="32" x="209" y="45">
+                            <PartImage width="32" height="32" x="0" y="0" renderMode="MASK">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+                            </PartImage>
+                            <PartDraw width="32" height="32" x="0" y="0">
+                                <Rectangle width="32" height="32" x="0" y="0">
+                                    <Fill color="[CONFIGURATION.themeColor.1]"/>
+                                </Rectangle>
+                            </PartDraw>
+                        </Group>
+                        <PartText width="450" height="450" x="0" y="0">
+                            <TextCircular centerX="225" centerY="225" width="410" height="410" startAngle="270" endAngle="90" direction="CLOCKWISE" align="CENTER">
+                                <Font color="[CONFIGURATION.themeColor.0]" family="google_sans_text_medium" size="32">
+                                    <Template><![CDATA[%s]]>
+                                        <Parameter expression="[COMPLICATION.TEXT]"/>
+                                    </Template>
+                                </Font>
+                            </TextCircular>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="textTitle">
+                        <PartText width="450" height="450" x="0" y="0">
+                            <TextCircular centerX="225" centerY="225" width="410" height="410" startAngle="270" endAngle="90" direction="CLOCKWISE" align="CENTER">
+                                <Font color="[CONFIGURATION.themeColor.1]" family="google_sans_text_medium" size="32">
+                                    <Template>%s
+                                        <Parameter expression="[COMPLICATION.TITLE]"/>
+                                    </Template>
+                                </Font>
+                                <Font color="[CONFIGURATION.themeColor.0]" family="google_sans_text_medium" size="32">
+                                    <Template><![CDATA[ %s]]>
+                                        <Parameter expression="[COMPLICATION.TEXT]"/>
+                                    </Template>
+                                </Font>
+                            </TextCircular>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartText width="450" height="450" x="0" y="0">
+                            <TextCircular centerX="225" centerY="225" width="410" height="410" startAngle="270" endAngle="90" direction="CLOCKWISE" align="CENTER">
+                                <Font color="[CONFIGURATION.themeColor.0]" family="google_sans_text_medium" size="32">
+                                    <Template>%s
+                                        <Parameter expression="[COMPLICATION.TEXT]"/>
+                                    </Template>
+                                </Font>
+                            </TextCircular>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
             <Complication type="SHORT_TEXT">
                 <Condition>
                     <Expressions>
