@@ -203,11 +203,11 @@
         </Flavors>
     </UserConfigurations>
     <Scene>
-        <!-- Edge Glow -->
+        <!-- Glow: gradient by default, or the full-size Watchface glow image -->
         <ComplicationSlot
-            slotId="7"
-            displayName="slot_7"
-            supportedTypes="PHOTO_IMAGE EMPTY"
+            slotId="6"
+            displayName="slot_6"
+            supportedTypes="RANGED_VALUE PHOTO_IMAGE EMPTY"
             x="0"
             y="0"
             width="450"
@@ -215,12 +215,48 @@
 
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <DefaultProviderPolicy
-                defaultSystemProvider="EMPTY"
-                defaultSystemProviderType="EMPTY"
-                primaryProvider="com.sameerasw.essentials/com.sameerasw.essentials.complication.WatchfaceGlowComplicationService"
-                primaryProviderType="PHOTO_IMAGE"/>
+                defaultSystemProvider="WATCH_BATTERY"
+                defaultSystemProviderType="RANGED_VALUE"
+                primaryProvider="com.sameerasw.essentials/com.sameerasw.essentials.complication.GlanceComplicationService"
+                primaryProviderType="RANGED_VALUE"/>
 
             <BoundingBox x="0" y="0" width="450" height="450" />
+
+            <Complication type="RANGED_VALUE">
+
+                <PartDraw
+                    name="top_gradient_progress"
+                    width="450"
+                    height="350"
+                    x="0"
+                    y="0"
+                    tintColor="[CONFIGURATION.themeColor.1]">
+
+                    <Rectangle
+                        x="0"
+                        y="0"
+                        width="450"
+                        height="1">
+
+                        <Transform
+                            target="height"
+                            value="100 * [COMPLICATION.RANGED_VALUE_VALUE]" />
+
+                        <Fill color="[CONFIGURATION.themeColor.0]">
+                            <LinearGradient
+                                startX="225"
+                                startY="0"
+                                endX="225"
+                                endY="325"
+                                colors="#85FFFFFF #50FFFFFF #00FFFFFF"
+                                positions="0 0.25 1" />
+                        </Fill>
+
+                    </Rectangle>
+
+                </PartDraw>
+
+            </Complication>
 
             <Complication type="PHOTO_IMAGE">
                 <PartImage width="450" height="450" x="0" y="0">
