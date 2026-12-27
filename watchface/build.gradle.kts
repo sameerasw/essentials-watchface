@@ -20,8 +20,8 @@ android {
         applicationId = "com.sameerasw.essentials.watchface"
         minSdk = 34
         targetSdk = 37
-        versionCode = 10000004
-        versionName = "1.1.0"
+        versionCode = 10000005
+        versionName = "2.0"
 
         manifestPlaceholders["publisher"] = "AndroidStudioKoala-2024.1.2"
     }
